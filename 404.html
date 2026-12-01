@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Entry for the 404 Hackathon on haX.baby. Project: Oops Lane. -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#fff6e9" />
+    <title>Lost in Oops Lane · 404</title>
+    <meta
+      name="description"
+      content="Oops Lane: a cute endless-runner 404 page where a student chases her missed NSN college bus. Built for the 404 Hackathon on haX.baby."
+    />
+    <meta property="og:title" content="Lost in Oops Lane · 404" />
+    <meta
+      property="og:description"
+      content="Oops Lane: a cute endless-runner 404 page where a student chases her missed NSN college bus. Built for the 404 Hackathon on haX.baby."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23fff6e9'/%3E%3Cpath d='M12 31L32 14l20 17v21H12z' fill='%23ffb7a1' stroke='%233b2a3a' stroke-width='4' stroke-linejoin='round'/%3E%3Crect x='26' y='35' width='12' height='17' rx='4' fill='%23ffe08a' stroke='%233b2a3a' stroke-width='3'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="page-shell page-shell--404">
+      <header class="top-bar">
+        <div class="top-bar__head">
+          <h1 id="page-title" class="page-title">404: This page doesn't exist.</h1>
+        </div>
+        <p id="page-subtitle" class="page-subtitle">
+          The page you were looking for missed the NSN college bus on Oops Lane.
+        </p>
+        <p id="did-you-mean" class="did-you-mean" hidden>
+          <span id="dym-prefix">Did you mean</span>
+          <a id="dym-link" href="/about/">/about/</a>?
+        </p>
+        <div class="top-actions">
+          <a id="home-link" class="btn btn-primary" href="/">Go to homepage</a>
+          <button type="button" id="go-back-btn" class="btn btn-secondary" hidden>
+            Go back
+          </button>
+        </div>
+      </header>
+
+      <main id="main-content" class="stage-wrap">
+        <section class="canvas-frame" aria-label="Abi and Arumugam's NSN Scooter Chase game">
+          <canvas
+            id="game-canvas"
+            tabindex="-1"
+            role="img"
+            aria-label="Abi and Arumugam's NSN Scooter Chase: 3-lane street chase ready to start"
+          ></canvas>
+
+          <!-- Start Card -->
+          <div id="overlay-start" class="stage-overlay stage-overlay--start">
+            <div class="story-card">
+              <div class="signpost-row">
+                <div class="wood-sign">
+                  <span aria-hidden="true">🛵</span>
+                  <span id="signpost-text">/lost-house</span>
+                </div>
+                <button
+                  type="button"
+                  id="pan-secret-btn"
+                  class="pan-secret-btn"
+                  aria-label="NSN college bus ticket pass"
+                >
+                  <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+                    <rect x="4" y="8" width="24" height="16" rx="4" fill="#ffe08a" stroke="#3b2a3a" stroke-width="2.6" />
+                    <rect x="4" y="13" width="24" height="6" fill="#2552b8" />
+                    <text x="16" y="18.2" text-anchor="middle" font-size="6.8" font-weight="800" fill="#fffdf8">NSN</text>
+                  </svg>
+                </button>
+              </div>
+              <h2 id="start-title" class="story-card__title">Abi &amp; Arumugam's NSN Chase</h2>
+              <p id="start-copy" class="story-card__copy">
+                Abi missed the NSN college bus at Stop 404! Hop on her father Arumugam’s scooter, dodge obstacles, and collect coins before NSN turns the corner.
+              </p>
+              <div id="missions-strip" class="missions-strip" aria-label="Run missions"></div>
+              <p id="controls-note" class="controls-note">
+                Controls: Arrow keys or WASD to steer, Space to jump, Down/S to duck, P to pause. On touch screens, swipe on the lane.
+              </p>
+              <div class="card-actions">
+                <button type="button" id="btn-start" class="btn btn-primary">Start scooter chase</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pause Overlay -->
+          <div id="overlay-pause" class="stage-overlay" hidden>
+            <div class="story-card">
+              <h2 id="pause-title" class="story-card__title">Scooter paused for a breather</h2>
+              <p id="pause-copy" class="story-card__copy">
+                Use Arrow keys, WASD, Space, or swipe to steer lanes, jump obstacles, and duck under lines.
+              </p>
+              <div class="card-actions">
+                <button type="button" id="btn-resume" class="btn btn-primary">Resume ride</button>
+                <a id="pause-home-link" class="btn btn-secondary" href="/">Go to homepage</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- End / Missed NSN Bus Overlay -->
+          <div id="overlay-end" class="stage-overlay" hidden>
+            <div class="story-card">
+              <h2 id="end-title" class="story-card__title">Missed the NSN Bus!</h2>
+              <p id="end-copy" class="story-card__copy">
+                The NSN college bus turned the corner—Arumugam parks the scooter so Abi can catch the next shuttle or head home!
+              </p>
+              <div class="stats-row">
+                <span><span id="label-score">Score</span>: <strong id="end-score">0</strong></span>
+                <span><span id="label-best">Best</span>: <strong id="end-best">0</strong></span>
+                <span><span id="label-coins">Coins</span>: <strong id="end-coins">0</strong></span>
+              </div>
+              <div class="card-actions">
+                <button type="button" id="btn-again" class="btn btn-primary">Chase again</button>
+                <a id="end-home-link" class="btn btn-secondary" href="/">Go to homepage</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hidden NSN Pass Secret Overlay -->
+          <div id="overlay-secret" class="stage-overlay" hidden>
+            <div class="story-card">
+              <h2 id="secret-title" class="story-card__title">NSN Conductor's Secret Pass</h2>
+              <p id="secret-copy" class="story-card__copy">
+                Front-row window seat reserved! Show this golden pass to the NSN bus driver anytime. Code: NSN-0404
+              </p>
+              <div class="card-actions">
+                <button type="button" id="btn-secret-close" class="btn btn-primary">Back to Oops Lane</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ONLY THREE UI buttons near the game -->
+        <div class="game-toolbar" role="group" aria-label="Game controls">
+          <button type="button" id="btn-pause" class="btn btn-compact btn-sky">Pause</button>
+          <button type="button" id="btn-sound" class="btn btn-compact btn-mint" aria-pressed="false">
+            Sound: Off
+          </button>
+          <button type="button" id="btn-chill" class="btn btn-compact btn-mint" aria-pressed="false">
+            Chill mode: Off
+          </button>
+        </div>
+
+        <!-- Touch-only directional buttons -->
+        <div class="touch-pad" role="group" aria-label="Touch directional controls">
+          <button type="button" id="touch-left" class="touch-btn" aria-label="Move left">◀</button>
+          <button type="button" id="touch-up" class="touch-btn" aria-label="Jump">▲</button>
+          <button type="button" id="touch-down" class="touch-btn" aria-label="Slide">▼</button>
+          <button type="button" id="touch-right" class="touch-btn" aria-label="Move right">▶</button>
+        </div>
+
+        <div id="sr-status" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+        <noscript>
+          <div class="noscript-box">
+            <p>
+              <strong>404: This page doesn't exist.</strong> You landed at Stop 404 in Oops Lane. JavaScript is turned off, so the NSN bus chase is resting, but you can head right back home.
+            </p>
+            <p><a class="btn btn-primary" href="/">Go to homepage</a></p>
+          </div>
+        </noscript>
+      </main>
+
+      <footer class="site-footer">
+        <span class="stamp-credit">
+          Built for the 404 Hackathon ·
+          <a href="https://hax.baby" rel="noopener noreferrer">haX.baby</a>
+        </span>
+        <div class="lang-wrap">
+          <label for="lang-select" class="sr-only">Language</label>
+          <select id="lang-select" class="lang-select" aria-label="Language">
+            <option value="en">EN</option>
+            <option value="ta">தமிழ்</option>
+            <option value="hi">हिन्दी</option>
+          </select>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="/js/main.js"></script>
+  </body>
+</html>
